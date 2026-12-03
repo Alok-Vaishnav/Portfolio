@@ -119,6 +119,9 @@ type GithubActivity = {
   contributions: { date: string; count: number; level: number }[];
 };
 
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export default function Home() {
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Project | null>(null);
@@ -130,7 +133,7 @@ export default function Home() {
   const detailHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const cursorRef = useRef<HTMLDivElement | null>(null);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const previousScrollRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
     if (window.location.hash) {
