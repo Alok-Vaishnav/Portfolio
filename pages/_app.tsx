@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
+import Head from "next/head";
 import { useRouter } from "next/router";
 import { Analytics } from "@vercel/analytics/react";
 import "../styles/global.scss";
@@ -25,14 +26,6 @@ function MyApp({ Component, pageProps }: any) {
       originalLog(...args);
     };
 
-    const handleCopy = (event: ClipboardEvent) => event.preventDefault();
-    const handleCut = (event: ClipboardEvent) => event.preventDefault();
-    const handleSelectStart = (event: Event) => event.preventDefault();
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && (event.key === "c" || event.key === "x")) {
-        event.preventDefault();
-      }
-    };
     const handleContextMenu = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       if (target?.closest("img")) {
@@ -46,19 +39,11 @@ function MyApp({ Component, pageProps }: any) {
       }
     };
 
-    document.addEventListener("copy", handleCopy);
-    document.addEventListener("cut", handleCut);
-    document.addEventListener("selectstart", handleSelectStart);
-    document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("contextmenu", handleContextMenu);
     document.addEventListener("dragstart", handleDragStart);
 
     return () => {
       console.log = originalLog;
-      document.removeEventListener("copy", handleCopy);
-      document.removeEventListener("cut", handleCut);
-      document.removeEventListener("selectstart", handleSelectStart);
-      document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("contextmenu", handleContextMenu);
       document.removeEventListener("dragstart", handleDragStart);
     };
@@ -66,6 +51,12 @@ function MyApp({ Component, pageProps }: any) {
 
   return (
     <div>
+      <Head>
+        <link rel="icon" href="/Fav/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/Fav/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/Fav/favicon-16x16.png" />
+        <link rel="apple-touch-icon" href="/Fav/apple-touch-icon.png" />
+      </Head>
       <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
         <Component {...pageProps} key={router.route} />
         <Analytics />
